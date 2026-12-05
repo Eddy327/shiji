@@ -15,6 +15,7 @@ struct RecordsView: View {
     private var allTags: [Tag]
 
     @State private var searchText = ""
+    @State private var showsArchived = false
     @State private var isCreatePresented = false
     @State private var editingEntry: Entry?
     @State private var activeAlert: ActiveAlert?
@@ -25,9 +26,9 @@ struct RecordsView: View {
         return map
     }
 
-    /// 归档的不出现；有关键词时按标题 / 正文 / 标签名过滤（PRD §5.1）。
+    /// 归档的默认不出现；有关键词时按标题 / 正文 / 标签名过滤（PRD §5.1）。
     private var visibleEntries: [Entry] {
-        let active = allEntries.filter { !$0.isArchived }
+        let active = showsArchived ? allEntries : allEntries.filter { !$0.isArchived }
         let keyword = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !keyword.isEmpty else { return active }
 
@@ -48,6 +49,14 @@ struct RecordsView: View {
                 .navigationTitle("记录")
                 .searchable(text: $searchText, prompt: "搜索标题、正文或标签")
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Menu {
+                            Toggle("显示已归档", isOn: $showsArchived)
+                        } label: {
+                            Image(systemName: "line.3.horizontal.decrease.circle")
+                        }
+                        .accessibilityLabel("筛选")
+                    }
                     ToolbarItem(placement: .primaryAction) {
                         Button {
                             isCreatePresented = true
@@ -100,9 +109,14 @@ struct RecordsView: View {
                                 Label("删除", systemImage: "trash")
                             }
                             Button {
-                                archive(entry)
+                                if entry.isArchived {
+                                    entry.isArchived = false
+                                } else {
+                                    entry.isArchived = true
+                                }
+                                try? context.save()
                             } label: {
-                                Label("归档", systemImage: "archivebox")
+                                Label(entry.isArchived ? "取消归档" : "归档", systemImage: "archivebox")
                             }
                             .tint(.gray)
                         }

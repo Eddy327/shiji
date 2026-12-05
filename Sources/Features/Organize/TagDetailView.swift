@@ -214,6 +214,115 @@ struct TagDetailView: View {
     }
 }
 
+/// 标签的新建 / 改名 / 改色 / 删除（PRD §5.2）。
+/// 删除标签只解除关联，记录本身保留（PRD §6.2）。
+struct TagEditorSheet: View {
+    let tag: Tag
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+
+    @Query(sort: \Tag.createdAt)
+    private var allTags: [Tag]
+
+    @Query
+    private var entries: [Entry]
+
+    @State private var name: String
+    @State private var colorHex: String
+    @State private var alertMessage: String?
+    @State private var isDeleteConfirmPresented = false
+
+    private let palette = ["F2994A", "27AE60", "2D9CDB", "9B51E0", "EB5757", "F2C94C"]
+
+    init(tag: Tag) {
+        self.tag = tag
+        _name = State(initialValue: tag.name)
+        _colorHex = State(initialValue: tag.colorHex)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("名称") {
+                    TextField("标签名", text: $name)
+                }
+
+                Section("颜色") {
+                    HStack(spacing: 12) {
+                        ForEach(palette, id: \.self) { hex in
+                            Circle()
+                                .fill(Theme.color(fromHex: hex))
+                                .frame(width: 28, height: 28)
+                                .overlay(
+                                    Circle().stroke(Color.primary, lineWidth: colorHex == hex ? 2 : 0)
+                                )
+                                .onTapGesture { colorHex = hex }
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+
+                Section {
+                    Button("删除标签", role: .destructive) {
+                        isDeleteConfirmPresented = true
+                    }
+                }
+            }
+            .navigationTitle("编辑标签")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("保存") { save() }
+                }
+            }
+            .confirmationDialog("删除这个标签？", isPresented: $isDeleteConfirmPresented, titleVisibility: .visible) {
+                Button("删除标签", role: .destructive) { deleteTag() }
+                Button("取消", role: .cancel) {}
+            } message: {
+                Text("记录本身不会被删除，只是不再带这个标签。")
+            }
+            .alert("提示", isPresented: isAlertPresented) {
+                Button("好", role: .cancel) { alertMessage = nil }
+            } message: {
+                Text(alertMessage ?? "")
+            }
+        }
+    }
+
+    private var isAlertPresented: Binding<Bool> {
+        Binding(
+            get: { alertMessage != nil },
+            set: { presented in if !presented { alertMessage = nil } }
+        )
+    }
+
+    private func save() {
+        do {
+            let others = allTags.filter { $0.id != tag.id }.map(\.name)
+            let clean = try Validator.tagName(name, existing: others)
+            tag.name = clean
+            tag.colorHex = colorHex
+            try context.save()
+            dismiss()
+        } catch {
+            alertMessage = (error as? LocalizedError)?.errorDescription ?? "保存失败"
+        }
+    }
+
+    private func deleteTag() {
+        for entry in entries where entry.tagIDs.contains(tag.id) {
+            entry.tagIDs.removeAll { $0 == tag.id }
+        }
+        context.delete(tag)
+        try? context.save()
+        dismiss()
+    }
+}
+
 /// 摘要编辑（PRD §5.4）。
 struct SummaryEditorView: View {
     var summary: Summary?
@@ -225,6 +334,10 @@ struct SummaryEditorView: View {
     @State private var bodyText: String
     @State private var isPinned: Bool
     @State private var alertMessage: String?
+    @State private var viewedEntry: Entry?
+
+    @Query(sort: \Entry.createdAt, order: .reverse)
+    private var allEntries: [Entry]
 
     init(summary: Summary? = nil) {
         self.summary = summary
@@ -250,14 +363,31 @@ struct SummaryEditorView: View {
                 }
                 if let summary, !summary.entryIDs.isEmpty {
                     Section("关联记录") {
-                        Text("\(summary.entryIDs.count) 条")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        ForEach(relatedEntries) { entry in
+                            Button {
+                                viewedEntry = entry
+                            } label: {
+                                HStack {
+                                    Text(entry.displayTitle)
+                                        .font(.subheadline)
+                                        .lineLimit(1)
+                                        .foregroundStyle(.primary)
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption2)
+                                        .foregroundStyle(.tertiary)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
                 }
             }
             .navigationTitle(summary == nil ? "新建摘要" : "编辑摘要")
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(item: $viewedEntry) { entry in
+                RecordEditorView(entry: entry)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
@@ -273,6 +403,12 @@ struct SummaryEditorView: View {
                 Text(alertMessage ?? "")
             }
         }
+    }
+
+    private var relatedEntries: [Entry] {
+        guard let summary else { return [] }
+        let ids = Set(summary.entryIDs)
+        return allEntries.filter { ids.contains($0.id) }
     }
 
     private var isAlertPresented: Binding<Bool> {

@@ -87,6 +87,19 @@ struct DeadlinesView: View {
                     }
                     .contentShape(Rectangle())
                     .onTapGesture { editingPlan = plan }
+                    .contextMenu {
+                        Button {
+                            postpone(plan, byDays: 7)
+                        } label: {
+                            Label("延后一周", systemImage: "calendar.badge.plus")
+                        }
+                        Button {
+                            plan.isImportant.toggle()
+                            try? context.save()
+                        } label: {
+                            Label(plan.isImportant ? "取消重要" : "标记重要", systemImage: "star")
+                        }
+                    }
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button(role: .destructive) {
                             pendingDeletion = plan

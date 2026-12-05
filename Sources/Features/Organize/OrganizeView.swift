@@ -20,6 +20,7 @@ struct OrganizeView: View {
 
     @State private var segment: OrganizeSegment = .untagged
     @State private var tagForDetail: Tag?
+    @State private var tagForEditing: Tag?
     @State private var entryForTagging: Entry?
     @State private var editingSummary: Summary?
     @State private var alertMessage: String?
@@ -70,6 +71,9 @@ struct OrganizeView: View {
             .navigationTitle("整理")
             .sheet(item: $tagForDetail) { tag in
                 TagDetailView(tag: tag)
+            }
+            .sheet(item: $tagForEditing) { tag in
+                TagEditorSheet(tag: tag)
             }
             .sheet(item: $entryForTagging) { entry in
                 TagPickerSheet(entry: entry)
@@ -159,6 +163,14 @@ struct OrganizeView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button {
+                            tagForEditing = tag
+                        } label: {
+                            Label("编辑", systemImage: "pencil")
+                        }
+                        .tint(Theme.accent)
+                    }
                 }
             }
             .listStyle(.plain)

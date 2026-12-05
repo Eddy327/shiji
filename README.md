@@ -42,10 +42,22 @@ shiji/
 ## 里程碑状态
 
 - [x] M0 打通链路（骨架 + CI + 空壳 App）
-- [ ] M1 地基（数据模型 + 设计系统）
-- [ ] M2 记录模块
-- [ ] M3 期限提醒
-- [ ] M4 归纳整理
-- [ ] M5 首页
-- [ ] M6 数据与设置
-- [ ] M7 打磨与验收
+- [x] M1 地基（数据模型 + 设计系统）
+- [x] M2 记录模块
+- [x] M3 期限提醒
+- [x] M4 归纳整理
+- [x] M5 首页
+- [x] M6 数据与设置
+- [x] M7 打磨与验收（真机验收清单见 `ACCEPTANCE.md`）
+
+## CI 报告
+
+每次构建都会把测试与编译日志推到 `ci-report` 分支（失败也推），可用：
+
+```bash
+git fetch origin ci-report
+git show FETCH_HEAD:status.txt
+git show FETCH_HEAD:core-tests.log
+git show FETCH_HEAD:build.log
+```
+
