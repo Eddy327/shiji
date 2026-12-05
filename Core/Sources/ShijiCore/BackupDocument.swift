@@ -12,6 +12,28 @@ public struct BackupEntry: Codable, Equatable, Sendable {
     public var isArchived: Bool
     public var createdAt: Date
     public var updatedAt: Date
+
+    public init(
+        id: UUID,
+        title: String,
+        content: String,
+        imageFileNames: [String],
+        tagIDs: [UUID],
+        isImportant: Bool,
+        isArchived: Bool,
+        createdAt: Date,
+        updatedAt: Date
+    ) {
+        self.id = id
+        self.title = title
+        self.content = content
+        self.imageFileNames = imageFileNames
+        self.tagIDs = tagIDs
+        self.isImportant = isImportant
+        self.isArchived = isArchived
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+    }
 }
 
 public struct BackupTag: Codable, Equatable, Sendable {
@@ -19,6 +41,13 @@ public struct BackupTag: Codable, Equatable, Sendable {
     public var name: String
     public var colorHex: String
     public var createdAt: Date
+
+    public init(id: UUID, name: String, colorHex: String, createdAt: Date) {
+        self.id = id
+        self.name = name
+        self.colorHex = colorHex
+        self.createdAt = createdAt
+    }
 }
 
 public struct BackupPlan: Codable, Equatable, Sendable {
@@ -33,6 +62,32 @@ public struct BackupPlan: Codable, Equatable, Sendable {
     public var sourceEntryID: UUID?
     public var createdAt: Date
     public var completedAt: Date?
+
+    public init(
+        id: UUID,
+        title: String,
+        note: String,
+        dueDate: Date?,
+        hasDueTime: Bool,
+        remindAt: Date?,
+        status: String,
+        isImportant: Bool,
+        sourceEntryID: UUID?,
+        createdAt: Date,
+        completedAt: Date?
+    ) {
+        self.id = id
+        self.title = title
+        self.note = note
+        self.dueDate = dueDate
+        self.hasDueTime = hasDueTime
+        self.remindAt = remindAt
+        self.status = status
+        self.isImportant = isImportant
+        self.sourceEntryID = sourceEntryID
+        self.createdAt = createdAt
+        self.completedAt = completedAt
+    }
 }
 
 public struct BackupSummary: Codable, Equatable, Sendable {
@@ -43,6 +98,24 @@ public struct BackupSummary: Codable, Equatable, Sendable {
     public var isPinned: Bool
     public var createdAt: Date
     public var updatedAt: Date
+
+    public init(
+        id: UUID,
+        title: String,
+        body: String,
+        entryIDs: [UUID],
+        isPinned: Bool,
+        createdAt: Date,
+        updatedAt: Date
+    ) {
+        self.id = id
+        self.title = title
+        self.body = body
+        self.entryIDs = entryIDs
+        self.isPinned = isPinned
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+    }
 }
 
 public struct BackupSettings: Codable, Equatable, Sendable {
@@ -54,6 +127,26 @@ public struct BackupSettings: Codable, Equatable, Sendable {
     public var appearance: String
     public var autoSnapshotEnabled: Bool
     public var snapshotKeepCount: Int
+
+    public init(
+        defaultReminderIntervalDays: Int,
+        remindOnOverdueDaily: Bool,
+        quietHoursEnabled: Bool,
+        quietStartHour: Int,
+        quietEndHour: Int,
+        appearance: String,
+        autoSnapshotEnabled: Bool,
+        snapshotKeepCount: Int
+    ) {
+        self.defaultReminderIntervalDays = defaultReminderIntervalDays
+        self.remindOnOverdueDaily = remindOnOverdueDaily
+        self.quietHoursEnabled = quietHoursEnabled
+        self.quietStartHour = quietStartHour
+        self.quietEndHour = quietEndHour
+        self.appearance = appearance
+        self.autoSnapshotEnabled = autoSnapshotEnabled
+        self.snapshotKeepCount = snapshotKeepCount
+    }
 }
 
 /// 备份文件的完整内容（PRD §7.3：manifest + data + images）。
