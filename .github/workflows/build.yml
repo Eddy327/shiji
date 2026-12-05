@@ -1,0 +1,70 @@
+name: build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 第一道关：纯逻辑单元测试。跑在 macOS 上，不需要模拟器，最快。
+  core-tests:
+    name: Core logic tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Run ShijiCore tests
+        run: swift test --package-path Core
+
+  # 第二道关：生成工程、编译真机包、产出未签名 IPA。
+  build-ipa:
+    name: Build unsigned IPA
+    runs-on: macos-latest
+    needs: core-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build app (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Shiji.xcodeproj \
+            -scheme Shiji \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          mkdir -p Payload
+          cp -R "build/Build/Products/Release-iphoneos/Shiji.app" Payload/
+          zip -qry Shiji.ipa Payload
+          ls -lh Shiji.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shiji-ipa
+          path: Shiji.ipa
+          if-no-files-found: error

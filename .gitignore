@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# 构建产物
+build/
+DerivedData/
+Payload/
+*.ipa
+
+# XcodeGen 生成物（以 project.yml 为准，不进版本库）
+*.xcodeproj
+*.xcworkspace
+!*.xcworkspace/contents.xcworkspacedata
+
+# Xcode 用户数据
+xcuserdata/
+*.xcuserstate
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
