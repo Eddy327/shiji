@@ -1,9 +1,11 @@
 import SwiftUI
+import SwiftData
 import ShijiCore
 
 /// 底部导航容器。五个模块由 `AppTab.displayOrder` 统一驱动，
 /// 顺序与标题在 ShijiCore 中有测试保护（PRD §2.1）。
 struct RootTabView: View {
+    @Environment(\.modelContext) private var context
     @State private var selection: AppTab = AppTab.defaultSelection
 
     var body: some View {
@@ -15,6 +17,10 @@ struct RootTabView: View {
                     }
                     .tag(tab)
             }
+        }
+        .tint(Theme.accent)
+        .task {
+            DataStore.seedDefaultTagsIfNeeded(context)
         }
     }
 
