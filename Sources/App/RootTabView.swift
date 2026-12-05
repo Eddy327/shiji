@@ -26,9 +26,16 @@ struct RootTabView: View {
             await NotificationCoordinator.rescheduleAll(context: context)
         }
         .onChange(of: scenePhase) { _, phase in
-            // 回到前台时重排一次，保证「逾期每日提醒」的窗口始终是未来 7 天
-            guard phase == .active else { return }
-            Task { await NotificationCoordinator.rescheduleAll(context: context) }
+            switch phase {
+            case .active:
+                // 回到前台时重排一次，保证「逾期每日提醒」的窗口始终是未来 7 天
+                Task { await NotificationCoordinator.rescheduleAll(context: context) }
+            case .background:
+                // 进入后台时留一份本地快照，作为误操作与异常的安全网
+                SnapshotService.capture(context: context)
+            default:
+                break
+            }
         }
     }
 
