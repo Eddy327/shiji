@@ -1,0 +1,338 @@
+Building for debugging...
+[0/7] Write sources
+[0/7] /Users/runner/work/shiji/shiji/Core/.build/arm64-apple-macosx/debug/ShijiCorePackageTests.derived/runner.swift
+[2/7] Write sources
+[4/7] Write swift-version-7974D3F7F03D5E95.txt
+[6/18] Emitting module ShijiCore
+[7/22] Compiling ShijiCore SummaryComposer.swift
+[8/22] Compiling ShijiCore Validation.swift
+[9/22] Compiling ShijiCore ZipArchive.swift
+[10/22] Compiling ShijiCore ZipReader.swift
+[11/22] Compiling ShijiCore NotificationRules.swift
+[12/22] Compiling ShijiCore PlanRemaining.swift
+[13/22] Compiling ShijiCore SearchMatcher.swift
+[14/22] Compiling ShijiCore SettingsConfig.swift
+[15/22] Compiling ShijiCore SuggestionEngine.swift
+[16/22] Compiling ShijiCore AppTab.swift
+[17/22] Compiling ShijiCore BackupDocument.swift
+[18/22] Compiling ShijiCore ChineseDateParser.swift
+[19/22] Compiling ShijiCore ContentLimits.swift
+[20/22] Compiling ShijiCore HomeAggregator.swift
+[21/31] Emitting module ShijiCoreTests
+[22/31] Compiling ShijiCoreTests AppTabTests.swift
+[23/31] Compiling ShijiCoreTests BackupTests.swift
+[24/31] Compiling ShijiCoreTests ChineseDateParserTests.swift
+[25/31] Compiling ShijiCoreTests HomeAggregatorTests.swift
+[26/31] Compiling ShijiCoreTests NotificationRulesTests.swift
+[27/31] Compiling ShijiCoreTests PlanRemainingTests.swift
+[28/31] Compiling ShijiCoreTests SearchMatcherTests.swift
+[29/31] Compiling ShijiCoreTests SettingsDefaultsTests.swift
+[30/34] Compiling ShijiCoreTests SuggestionEngineTests.swift
+[31/34] Compiling ShijiCoreTests ValidationTests.swift
+[32/34] Compiling ShijiCoreTests ZipReaderTests.swift
+[33/36] Emitting module ShijiCorePackageTests
+[34/36] Compiling ShijiCorePackageTests runner.swift
+[34/36] Write Objects.LinkFileList
+[35/36] Linking ShijiCorePackageTests
+Build complete! (30.85s)
+Test Suite 'All tests' started at 2026-12-05 14:10:36.752.
+Test Suite 'ShijiCorePackageTests.xctest' started at 2026-12-05 14:10:36.759.
+Test Suite 'AppTabTests' started at 2026-12-05 14:10:36.759.
+Test Case '-[ShijiCoreTests.AppTabTests testDefaultSelectionIsHome]' started.
+Test Case '-[ShijiCoreTests.AppTabTests testDefaultSelectionIsHome]' passed (0.005 seconds).
+Test Case '-[ShijiCoreTests.AppTabTests testDisplayOrderCoversAllCases]' started.
+Test Case '-[ShijiCoreTests.AppTabTests testDisplayOrderCoversAllCases]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.AppTabTests testDisplayOrderMatchesPRD]' started.
+Test Case '-[ShijiCoreTests.AppTabTests testDisplayOrderMatchesPRD]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.AppTabTests testEveryTabHasDistinctSystemImage]' started.
+Test Case '-[ShijiCoreTests.AppTabTests testEveryTabHasDistinctSystemImage]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.AppTabTests testRawValuesAreStableIdentifiers]' started.
+Test Case '-[ShijiCoreTests.AppTabTests testRawValuesAreStableIdentifiers]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.AppTabTests testThereAreExactlyFiveTabs]' started.
+Test Case '-[ShijiCoreTests.AppTabTests testThereAreExactlyFiveTabs]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.AppTabTests testTitlesMatchPRD]' started.
+Test Case '-[ShijiCoreTests.AppTabTests testTitlesMatchPRD]' passed (0.000 seconds).
+Test Suite 'AppTabTests' passed at 2026-12-05 14:10:36.767.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+Test Suite 'BackupDocumentTests' started at 2026-12-05 14:10:36.767.
+Test Case '-[ShijiCoreTests.BackupDocumentTests testDecodingRejectsCorruptedData]' started.
+Test Case '-[ShijiCoreTests.BackupDocumentTests testDecodingRejectsCorruptedData]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.BackupDocumentTests testDecodingRejectsWrongVersion]' started.
+Test Case '-[ShijiCoreTests.BackupDocumentTests testDecodingRejectsWrongVersion]' passed (0.002 seconds).
+Test Case '-[ShijiCoreTests.BackupDocumentTests testMarkdownContainsContent]' started.
+Test Case '-[ShijiCoreTests.BackupDocumentTests testMarkdownContainsContent]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.BackupDocumentTests testMarkdownHandlesEmptyTitle]' started.
+Test Case '-[ShijiCoreTests.BackupDocumentTests testMarkdownHandlesEmptyTitle]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.BackupDocumentTests testRoundTripPreservesEverything]' started.
+Test Case '-[ShijiCoreTests.BackupDocumentTests testRoundTripPreservesEverything]' passed (0.001 seconds).
+Test Suite 'BackupDocumentTests' passed at 2026-12-05 14:10:36.774.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'ChineseDateParserTests' started at 2026-12-05 14:10:36.774.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testAfternoonClock]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testAfternoonClock]' passed (0.005 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testBareWeekdayRollsForward]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testBareWeekdayRollsForward]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDateWithChineseClock]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDateWithChineseClock]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDateWithClock]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDateWithClock]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDayAfterTomorrow]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDayAfterTomorrow]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDaysLater]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testDaysLater]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testEmptyStringReturnsNil]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testEmptyStringReturnsNil]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testEveningHalfPast]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testEveningHalfPast]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testMatchedTextCoversDateAndTime]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testMatchedTextCoversDateAndTime]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testMonthDay]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testMonthDay]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testMonthDayWithYear]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testMonthDayWithYear]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testNextWeekMonday]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testNextWeekMonday]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testNextWeekWednesday]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testNextWeekWednesday]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testPastMonthDayRollsToNextYear]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testPastMonthDayRollsToNextYear]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testPlainTextReturnsNil]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testPlainTextReturnsNil]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testRangeMatchesMatchedText]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testRangeMatchesMatchedText]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testSundayUsesCalendarConvention]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testSundayUsesCalendarConvention]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testThisWeekFriday]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testThisWeekFriday]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testThreeDaysAfterTomorrow]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testThreeDaysAfterTomorrow]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testTimeOnlyReturnsNil]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testTimeOnlyReturnsNil]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testToday]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testToday]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testTomorrow]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testTomorrow]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testYesterday]' started.
+Test Case '-[ShijiCoreTests.ChineseDateParserTests testYesterday]' passed (0.000 seconds).
+Test Suite 'ChineseDateParserTests' passed at 2026-12-05 14:10:36.788.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.010 (0.013) seconds
+Test Suite 'HomeAggregatorTests' started at 2026-12-05 14:10:36.788.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testItemCarriesRemainingText]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testItemCarriesRemainingText]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testSectionsAreCapped]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testSectionsAreCapped]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testTodayExcludesCompleted]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testTodayExcludesCompleted]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testTodayOnlyIncludesTodayDue]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testTodayOnlyIncludesTodayDue]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingExcludesUndatedAndCompleted]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingExcludesUndatedAndCompleted]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingIncludesOverdueFirst]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingIncludesOverdueFirst]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingIsSortedByDueDateAfterOverdue]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingIsSortedByDueDateAfterOverdue]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingRespectsWindow]' started.
+Test Case '-[ShijiCoreTests.HomeAggregatorTests testUpcomingRespectsWindow]' passed (0.000 seconds).
+Test Suite 'HomeAggregatorTests' passed at 2026-12-05 14:10:36.791.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+Test Suite 'NotificationRulesTests' started at 2026-12-05 14:10:36.791.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testAllNotificationsCarryPlanTitle]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testAllNotificationsCarryPlanTitle]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testCompletedPlanProducesNothing]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testCompletedPlanProducesNothing]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testDatedPlanProducesDayBeforeAndDueDay]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testDatedPlanProducesDayBeforeAndDueDay]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testDatedPlanWithoutTimeHasNoThirtyMinuteReminder]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testDatedPlanWithoutTimeHasNoThirtyMinuteReminder]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testDatedPlanWithTimeAddsThirtyMinuteReminder]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testDatedPlanWithTimeAddsThirtyMinuteReminder]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testEmptyTitleProducesNothing]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testEmptyTitleProducesNothing]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testIdentifiersAreUnique]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testIdentifiersAreUnique]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testOverdueCanBeDisabled]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testOverdueCanBeDisabled]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testOverdueStartsAfterDueDayEnds]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testOverdueStartsAfterDueDayEnds]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testPastDueDateKeepsOnlyFutureOverdueReminders]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testPastDueDateKeepsOnlyFutureOverdueReminders]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursAdjustmentForEarlyMorning]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursAdjustmentForEarlyMorning]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursDisabledKeepsOriginalTime]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursDisabledKeepsOriginalTime]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursLeavesDaytimeUntouched]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursLeavesDaytimeUntouched]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursShiftLateNightToMorning]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testQuietHoursShiftLateNightToMorning]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testResultsAreSortedAscending]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testResultsAreSortedAscending]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testUndatedPlanRemindsOnceAfterInterval]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testUndatedPlanRemindsOnceAfterInterval]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.NotificationRulesTests testUndatedPlanRespectsConfigurableInterval]' started.
+Test Case '-[ShijiCoreTests.NotificationRulesTests testUndatedPlanRespectsConfigurableInterval]' passed (0.000 seconds).
+Test Suite 'NotificationRulesTests' passed at 2026-12-05 14:10:36.799.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+Test Suite 'PlanRemainingTests' started at 2026-12-05 14:10:36.799.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testBeyondAWeekShowsDate]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testBeyondAWeekShowsDate]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testCompleted]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testCompleted]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testIsToday]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testIsToday]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testOverdue]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testOverdue]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testOverdueFlag]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testOverdueFlag]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testToday]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testToday]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testTomorrow]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testTomorrow]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testUndated]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testUndated]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.PlanRemainingTests testWithinAWeek]' started.
+Test Case '-[ShijiCoreTests.PlanRemainingTests testWithinAWeek]' passed (0.000 seconds).
+Test Suite 'PlanRemainingTests' passed at 2026-12-05 14:10:36.802.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+Test Suite 'SearchMatcherTests' started at 2026-12-05 14:10:36.802.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testCaseInsensitiveForLatin]' started.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testCaseInsensitiveForLatin]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SearchMatcherTests testEmptyQueryMatchesEverything]' started.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testEmptyQueryMatchesEverything]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SearchMatcherTests testMatchesContentOnly]' started.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testMatchesContentOnly]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SearchMatcherTests testMatchesTagName]' started.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testMatchesTagName]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SearchMatcherTests testMatchesTitle]' started.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testMatchesTitle]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SearchMatcherTests testNoMatch]' started.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testNoMatch]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SearchMatcherTests testQueryIsTrimmed]' started.
+Test Case '-[ShijiCoreTests.SearchMatcherTests testQueryIsTrimmed]' passed (0.000 seconds).
+Test Suite 'SearchMatcherTests' passed at 2026-12-05 14:10:36.805.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'SettingsDefaultsTests' started at 2026-12-05 14:10:36.805.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testAppearanceDefaultsToSystem]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testAppearanceDefaultsToSystem]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testAppearanceHasThreeOptions]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testAppearanceHasThreeOptions]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testDefaultReminderIntervalIsThreeDays]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testDefaultReminderIntervalIsThreeDays]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testOverdueDailyReminderIsOnByDefault]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testOverdueDailyReminderIsOnByDefault]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testPlanStatusRawValuesAreStable]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testPlanStatusRawValuesAreStable]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testQuietHoursDefaultTo22To8]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testQuietHoursDefaultTo22To8]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testSettingsKeysAreDistinct]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testSettingsKeysAreDistinct]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testSnapshotDefaults]' started.
+Test Case '-[ShijiCoreTests.SettingsDefaultsTests testSnapshotDefaults]' passed (0.001 seconds).
+Test Suite 'SettingsDefaultsTests' passed at 2026-12-05 14:10:36.808.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'SuggestionEngineTests' started at 2026-12-05 14:10:36.808.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testEntryAppearsInAtMostOneGroup]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testEntryAppearsInAtMostOneGroup]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testFewerThanTwoEntriesProducesNothing]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testFewerThanTwoEntriesProducesNothing]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testGroupsAreCappedInSize]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testGroupsAreCappedInSize]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testReasonDisplayText]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testReasonDisplayText]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testRespectsLimit]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testRespectsLimit]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testSharedKeywordGroupsWithoutTags]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testSharedKeywordGroupsWithoutTags]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testSharedTagGroups]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testSharedTagGroups]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testStopwordsAreIgnored]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testStopwordsAreIgnored]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testUnrelatedEntriesProduceNothing]' started.
+Test Case '-[ShijiCoreTests.SuggestionEngineTests testUnrelatedEntriesProduceNothing]' passed (0.001 seconds).
+Test Suite 'SuggestionEngineTests' passed at 2026-12-05 14:10:36.816.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+Test Suite 'SummaryComposerTests' started at 2026-12-05 14:10:36.816.
+Test Case '-[ShijiCoreTests.SummaryComposerTests testBodyIsTruncated]' started.
+Test Case '-[ShijiCoreTests.SummaryComposerTests testBodyIsTruncated]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.SummaryComposerTests testBodyJoinsWithBlankLineAndSkipsEmpty]' started.
+Test Case '-[ShijiCoreTests.SummaryComposerTests testBodyJoinsWithBlankLineAndSkipsEmpty]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SummaryComposerTests testTitleFallsBackWhenAllEmpty]' started.
+Test Case '-[ShijiCoreTests.SummaryComposerTests testTitleFallsBackWhenAllEmpty]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SummaryComposerTests testTitleIsTruncated]' started.
+Test Case '-[ShijiCoreTests.SummaryComposerTests testTitleIsTruncated]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.SummaryComposerTests testTitleUsesFirstNonEmptyTitle]' started.
+Test Case '-[ShijiCoreTests.SummaryComposerTests testTitleUsesFirstNonEmptyTitle]' passed (0.000 seconds).
+Test Suite 'SummaryComposerTests' passed at 2026-12-05 14:10:36.819.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'ValidationTests' started at 2026-12-05 14:10:36.819.
+Test Case '-[ShijiCoreTests.ValidationTests testDeriveTitleReturnsEmptyWhenContentIsBlank]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testDeriveTitleReturnsEmptyWhenContentIsBlank]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testDeriveTitleTruncatesToThirtyCharacters]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testDeriveTitleTruncatesToThirtyCharacters]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testDeriveTitleUsesFirstNonEmptyLine]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testDeriveTitleUsesFirstNonEmptyLine]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentAcceptsExactLimit]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentAcceptsExactLimit]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentRejectsEmptyAndWhitespaceOnly]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentRejectsEmptyAndWhitespaceOnly]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentRejectsOverLimit]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentRejectsOverLimit]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentTrimsSurroundingWhitespace]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testEntryContentTrimsSurroundingWhitespace]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testImageCountAllowsNine]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testImageCountAllowsNine]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testImageCountRejectsTen]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testImageCountRejectsTen]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testPlanTitleAcceptsExactLimitAndRejectsOver]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testPlanTitleAcceptsExactLimitAndRejectsOver]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testPlanTitleRejectsBlank]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testPlanTitleRejectsBlank]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testTagCountRejectsAtLimit]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testTagCountRejectsAtLimit]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testTagNameAcceptsExactLimitAndRejectsOver]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testTagNameAcceptsExactLimitAndRejectsOver]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testTagNameRejectsDuplicateIgnoringCase]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testTagNameRejectsDuplicateIgnoringCase]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ValidationTests testTagNameTrimsAndRejectsBlank]' started.
+Test Case '-[ShijiCoreTests.ValidationTests testTagNameTrimsAndRejectsBlank]' passed (0.000 seconds).
+Test Suite 'ValidationTests' passed at 2026-12-05 14:10:36.824.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'ZipReaderTests' started at 2026-12-05 14:10:36.824.
+Test Case '-[ShijiCoreTests.ZipReaderTests testCorruptedPayloadIsDetected]' started.
+Test Case '-[ShijiCoreTests.ZipReaderTests testCorruptedPayloadIsDetected]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.ZipReaderTests testEmptyDataThrows]' started.
+Test Case '-[ShijiCoreTests.ZipReaderTests testEmptyDataThrows]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipReaderTests testGarbageThrows]' started.
+Test Case '-[ShijiCoreTests.ZipReaderTests testGarbageThrows]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipReaderTests testRoundTripWithMultipleEntries]' started.
+Test Case '-[ShijiCoreTests.ZipReaderTests testRoundTripWithMultipleEntries]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipReaderTests testRoundTripWithSingleEntry]' started.
+Test Case '-[ShijiCoreTests.ZipReaderTests testRoundTripWithSingleEntry]' passed (0.000 seconds).
+Test Suite 'ZipReaderTests' passed at 2026-12-05 14:10:36.826.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'ZipWriterTests' started at 2026-12-05 14:10:36.826.
+Test Case '-[ShijiCoreTests.ZipWriterTests testArchiveEndsWithEndOfCentralDirectory]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testArchiveEndsWithEndOfCentralDirectory]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipWriterTests testArchiveIsDeterministic]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testArchiveIsDeterministic]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipWriterTests testArchiveStartsWithLocalHeader]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testArchiveStartsWithLocalHeader]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipWriterTests testCrc32Empty]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testCrc32Empty]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipWriterTests testCrc32KnownVector]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testCrc32KnownVector]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.ZipWriterTests testEmptyArchiveHasZeroEntries]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testEmptyArchiveHasZeroEntries]' passed (0.000 seconds).
+Test Case '-[ShijiCoreTests.ZipWriterTests testEntryNamesAreStored]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testEntryNamesAreStored]' passed (0.001 seconds).
+Test Case '-[ShijiCoreTests.ZipWriterTests testStoredDataIsPresentVerbatim]' started.
+Test Case '-[ShijiCoreTests.ZipWriterTests testStoredDataIsPresentVerbatim]' passed (0.001 seconds).
+Test Suite 'ZipWriterTests' passed at 2026-12-05 14:10:36.832.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'ShijiCorePackageTests.xctest' passed at 2026-12-05 14:10:36.832.
+	 Executed 126 tests, with 0 failures (0 unexpected) in 0.054 (0.073) seconds
+Test Suite 'All tests' passed at 2026-12-05 14:10:36.832.
+	 Executed 126 tests, with 0 failures (0 unexpected) in 0.054 (0.080) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
