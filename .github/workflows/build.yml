@@ -10,11 +10,14 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
-  # 第一道关：纯逻辑单元测试。跑在 macOS 上，不需要模拟器，最快。
-  core-tests:
-    name: Core logic tests
+  build:
+    name: Test & Build
     runs-on: macos-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -24,16 +27,11 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Run ShijiCore tests
-        run: swift test --package-path Core
-
-  # 第二道关：生成工程、编译真机包、产出未签名 IPA。
-  build-ipa:
-    name: Build unsigned IPA
-    runs-on: macos-latest
-    needs: core-tests
-    steps:
-      - uses: actions/checkout@v4
+      # 第一道关：纯逻辑单元测试
+      - name: Core logic tests
+        run: |
+          set -o pipefail
+          swift test --package-path Core 2>&1 | tee "$RUNNER_TEMP/core-tests.log"
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -41,6 +39,7 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
+      # 第二道关：编译真机包
       - name: Build app (unsigned)
         run: |
           set -o pipefail
@@ -52,7 +51,8 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Package IPA
         run: |
@@ -68,3 +68,34 @@ jobs:
           name: Shiji-ipa
           path: Shiji.ipa
           if-no-files-found: error
+
+      # 无论成败都把日志推到 ci-report 分支，供外部工具读取
+      - name: Publish CI report
+        if: always()
+        env:
+          CI_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          if [ -f "$RUNNER_TEMP/core-tests.log" ]; then
+            cp "$RUNNER_TEMP/core-tests.log" "$RUNNER_TEMP/report/core-tests.log"
+          else
+            echo "core tests did not run" > "$RUNNER_TEMP/report/core-tests.log"
+          fi
+          if [ -f "$RUNNER_TEMP/build.log" ]; then
+            cp "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/report/build.log"
+          else
+            echo "build did not run" > "$RUNNER_TEMP/report/build.log"
+          fi
+          echo "status=${{ job.status }}" > "$RUNNER_TEMP/report/status.txt"
+          echo "run_id=$GITHUB_RUN_ID" >> "$RUNNER_TEMP/report/status.txt"
+          echo "sha=$GITHUB_SHA" >> "$RUNNER_TEMP/report/status.txt"
+
+          cd "$RUNNER_TEMP/report"
+          git init -q
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git checkout -q -b ci-report
+          git add -A
+          git commit -qm "ci report $GITHUB_RUN_ID"
+          git push -q --force "https://x-access-token:${CI_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-report
