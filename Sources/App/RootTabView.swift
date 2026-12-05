@@ -6,6 +6,8 @@ import ShijiCore
 /// 顺序与标题在 ShijiCore 中有测试保护（PRD §2.1）。
 struct RootTabView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+
     @State private var selection: AppTab = AppTab.defaultSelection
 
     var body: some View {
@@ -21,6 +23,12 @@ struct RootTabView: View {
         .tint(Theme.accent)
         .task {
             DataStore.seedDefaultTagsIfNeeded(context)
+            await NotificationCoordinator.rescheduleAll(context: context)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // 回到前台时重排一次，保证「逾期每日提醒」的窗口始终是未来 7 天
+            guard phase == .active else { return }
+            Task { await NotificationCoordinator.rescheduleAll(context: context) }
         }
     }
 
