@@ -47,7 +47,7 @@ struct RecordEditorView: View {
     }
 
     private var remainingImageSlots: Int {
-        max(0, ContentLimits.entryImagesMax - imageFileNames.count)
+        ImageSourcePolicy.remainingSlots(current: imageFileNames.count)
     }
 
     private var detectedDate: ParsedDate? {
@@ -155,27 +155,39 @@ struct RecordEditorView: View {
                 }
             }
 
-            if remainingImageSlots > 0 {
-                HStack(spacing: 20) {
-                    PhotosPicker(
-                        selection: $selectedPhotos,
-                        maxSelectionCount: remainingImageSlots,
-                        matching: .images
-                    ) {
-                        Label("从相册添加", systemImage: "photo.on.rectangle")
-                    }
-
-                    if CameraPicker.isAvailable {
-                        Button {
-                            isCameraPresented = true
-                        } label: {
-                            Label("拍照", systemImage: "camera")
-                        }
-                    }
+            if ImageSourcePolicy.canPickFromLibrary(current: imageFileNames.count) {
+                // 相册与拍照必须各自独占一行：
+                // 放在同一行的 HStack 里时，行内的 Button 会让整行响应点击，
+                // 导致点「从相册添加」却打开了相机。
+                PhotosPicker(
+                    selection: $selectedPhotos,
+                    maxSelectionCount: ImageSourcePolicy.selectionLimit(current: imageFileNames.count),
+                    matching: .images
+                ) {
+                    Label("从相册添加", systemImage: "photo.on.rectangle")
+                        .font(.subheadline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
-                .font(.subheadline)
-            } else {
-                Text("已达 \(ContentLimits.entryImagesMax) 张上限")
+            }
+
+            if ImageSourcePolicy.canTakePhoto(
+                current: imageFileNames.count,
+                cameraAvailable: CameraPicker.isAvailable
+            ) {
+                Button {
+                    isCameraPresented = true
+                } label: {
+                    Label("拍照", systemImage: "camera")
+                        .font(.subheadline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+
+            if !ImageSourcePolicy.canPickFromLibrary(current: imageFileNames.count) {
+                Text("已达 \(ImageSourcePolicy.maxImages) 张上限")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
