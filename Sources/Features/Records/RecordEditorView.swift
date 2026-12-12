@@ -25,6 +25,7 @@ struct RecordEditorView: View {
     @State private var isImportant: Bool
 
     @State private var selectedPhotos: [PhotosPickerItem] = []
+    @State private var isPhotoPickerPresented = false
     @State private var isCameraPresented = false
     @State private var isAddingTag = false
     @State private var newTagName = ""
@@ -80,6 +81,12 @@ struct RecordEditorView: View {
             .onChange(of: selectedPhotos) { _, items in
                 Task { await loadPhotos(items) }
             }
+            .photosPicker(
+                isPresented: $isPhotoPickerPresented,
+                selection: $selectedPhotos,
+                maxSelectionCount: ImageSourcePolicy.selectionLimit(current: imageFileNames.count),
+                matching: .images
+            )
             .sheet(isPresented: $isCameraPresented) {
                 CameraPicker { image in
                     appendImage(image)
@@ -160,34 +167,30 @@ struct RecordEditorView: View {
             }
 
             if ImageSourcePolicy.canPickFromLibrary(current: imageFileNames.count) {
-                // 相册与拍照必须各自独占一行：
-                // 放在同一行的 HStack 里时，行内的 Button 会让整行响应点击，
-                // 导致点「从相册添加」却打开了相机。
-                PhotosPicker(
-                    selection: $selectedPhotos,
-                    maxSelectionCount: ImageSourcePolicy.selectionLimit(current: imageFileNames.count),
-                    matching: .images
-                ) {
-                    Label("从相册添加", systemImage: "photo.on.rectangle")
-                        .font(.subheadline)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-            }
+                // 用菜单代替并排的两个控件：
+                // Form 行内的 PhotosPicker 点击命中不稳定，会误触发相邻按钮。
+                // 相册改为 .photosPicker(isPresented:) 明确唤起。
+                Menu {
+                    Button {
+                        isPhotoPickerPresented = true
+                    } label: {
+                        Label("从相册选择", systemImage: "photo.on.rectangle")
+                    }
 
-            if ImageSourcePolicy.canTakePhoto(
-                current: imageFileNames.count,
-                cameraAvailable: CameraPicker.isAvailable
-            ) {
-                Button {
-                    isCameraPresented = true
+                    if ImageSourcePolicy.canTakePhoto(
+                        current: imageFileNames.count,
+                        cameraAvailable: CameraPicker.isAvailable
+                    ) {
+                        Button {
+                            isCameraPresented = true
+                        } label: {
+                            Label("拍照", systemImage: "camera")
+                        }
+                    }
                 } label: {
-                    Label("拍照", systemImage: "camera")
+                    Label("添加图片", systemImage: "plus.circle")
                         .font(.subheadline)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
             }
 
             if !ImageSourcePolicy.canPickFromLibrary(current: imageFileNames.count) {
