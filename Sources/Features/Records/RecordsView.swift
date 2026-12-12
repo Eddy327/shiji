@@ -19,6 +19,7 @@ struct RecordsView: View {
     @State private var isCreatePresented = false
     @State private var editingEntry: Entry?
     @State private var activeAlert: ActiveAlert?
+    @State private var bannerText: String?
 
     private var tagMap: [UUID: Tag] {
         var map: [UUID: Tag] = [:]
@@ -77,18 +78,26 @@ struct RecordsView: View {
                     case .delete(let entry):
                         Button("删除", role: .destructive) { delete(entry) }
                         Button("取消", role: .cancel) { activeAlert = nil }
-                    case .archived:
-                        Button("查看已归档") {
-                            showsArchived = true
-                            activeAlert = nil
-                        }
-                        Button("知道了", role: .cancel) { activeAlert = nil }
                     default:
                         Button("好", role: .cancel) { activeAlert = nil }
                     }
                 } message: {
                     Text(activeAlert?.detail ?? "")
                 }
+                .overlay(alignment: .top) {
+                    if let bannerText {
+                        ToastBanner(
+                            text: bannerText,
+                            actionTitle: archivedCount > 0 ? "查看已归档" : nil
+                        ) {
+                            showsArchived = true
+                            self.bannerText = nil
+                        }
+                        .padding(.top, 8)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                }
+                .animation(.easeInOut(duration: 0.2), value: bannerText)
         }
     }
 
@@ -168,9 +177,19 @@ struct RecordsView: View {
         entry.isArchived.toggle()
         try? context.save()
         if entry.isArchived {
-            activeAlert = .archived(archivedCount)
+            showBanner(ArchiveHint.archivedMessage())
         } else {
-            activeAlert = .message(ArchiveHint.unarchivedMessage())
+            showBanner(ArchiveHint.unarchivedMessage())
+        }
+    }
+
+    private func showBanner(_ text: String) {
+        withAnimation(.easeInOut(duration: 0.2)) { bannerText = text }
+        Task {
+            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            if bannerText == text {
+                withAnimation(.easeInOut(duration: 0.2)) { bannerText = nil }
+            }
         }
     }
 
@@ -196,13 +215,11 @@ struct RecordsView: View {
 enum ActiveAlert: Identifiable {
     case delete(Entry)
     case message(String)
-    case archived(Int)
 
     var id: String {
         switch self {
         case .delete(let entry): return "delete-\(entry.id.uuidString)"
         case .message(let text): return "message-\(text)"
-        case .archived(let count): return "archived-\(count)"
         }
     }
 
@@ -210,7 +227,6 @@ enum ActiveAlert: Identifiable {
         switch self {
         case .delete: return "删除这条记录？"
         case .message: return "提示"
-        case .archived: return "已归档"
         }
     }
 
@@ -218,7 +234,6 @@ enum ActiveAlert: Identifiable {
         switch self {
         case .delete: return "删除后无法恢复。由它转成的计划会保留。"
         case .message(let text): return text
-        case .archived: return ArchiveHint.archivedMessage()
         }
     }
 }
