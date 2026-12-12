@@ -23,6 +23,9 @@ struct RootTabView: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
         .safeAreaInset(edge: .bottom, spacing: 0) {
             tabBar
+                .padding(.horizontal, 14)
+                .padding(.top, 6)
+                .padding(.bottom, 4)
         }
         .tint(Theme.accent)
         .task {
@@ -88,7 +91,9 @@ struct RootTabView: View {
                 .accessibilityAddTraits(selection == tab ? [.isSelected] : [])
             }
         }
-        .background(.bar, ignoresSafeAreaEdges: .bottom)
+        .padding(.horizontal, 4)
+        .padding(.vertical, 2)
+        .glassPanel(cornerRadius: 30)
     }
 
     @ViewBuilder
