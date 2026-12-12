@@ -21,6 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Stamp build info
+        run: |
+          set -euo pipefail
+          SHA=$(git rev-parse --short HEAD)
+          DATE=$(date -u +"%Y-%m-%d %H:%M")
+          sed -i '' "s|__BUILD_STAMP__|${SHA} ${DATE} UTC|" Sources/App/BuildInfo.swift
+          grep -n "static let stamp" Sources/App/BuildInfo.swift
+
       - name: Show toolchain
         run: |
           sw_vers

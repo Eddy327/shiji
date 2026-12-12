@@ -200,6 +200,13 @@ struct SettingsView: View {
                 Spacer()
                 Text("1.0.0").foregroundStyle(.secondary)
             }
+            HStack {
+                Text("构建")
+                Spacer()
+                Text(BuildInfo.stamp)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
             Text("所有记录只保存在这台手机上，不需要账号。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
