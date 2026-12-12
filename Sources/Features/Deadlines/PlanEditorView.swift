@@ -6,6 +6,9 @@ import ShijiCore
 struct PlanEditorView: View {
     var plan: Plan?
 
+    /// 保存成功后回调，用于告诉调用方「存到哪了」。
+    var onSaved: (() -> Void)?
+
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
 
@@ -17,8 +20,9 @@ struct PlanEditorView: View {
     @State private var isImportant: Bool
     @State private var alertMessage: String?
 
-    init(plan: Plan? = nil) {
+    init(plan: Plan? = nil, onSaved: (() -> Void)? = nil) {
         self.plan = plan
+        self.onSaved = onSaved
         _title = State(initialValue: plan?.title ?? "")
         _note = State(initialValue: plan?.note ?? "")
         _hasDueDate = State(initialValue: plan?.dueDate != nil)
@@ -118,6 +122,7 @@ struct PlanEditorView: View {
             }
 
             try context.save()
+            onSaved?()
             Task { await NotificationCoordinator.rescheduleAll(context: context) }
             dismiss()
         } catch {

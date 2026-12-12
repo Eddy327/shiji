@@ -11,6 +11,9 @@ import ShijiCore
 struct RecordEditorView: View {
     var entry: Entry?
 
+    /// 保存成功后回调，用于告诉调用方「存到哪了」。
+    var onSaved: (() -> Void)?
+
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
 
@@ -30,8 +33,9 @@ struct RecordEditorView: View {
 
     @FocusState private var isFocused: Bool
 
-    init(entry: Entry? = nil) {
+    init(entry: Entry? = nil, onSaved: (() -> Void)? = nil) {
         self.entry = entry
+        self.onSaved = onSaved
         _text = State(initialValue: entry?.content ?? "")
         _imageFileNames = State(initialValue: entry?.imageFileNames ?? [])
         _tagIDs = State(initialValue: entry?.tagIDs ?? [])
@@ -336,6 +340,7 @@ struct RecordEditorView: View {
             }
 
             try context.save()
+            onSaved?()
             dismiss()
         } catch {
             alertMessage = (error as? LocalizedError)?.errorDescription ?? "保存失败"

@@ -56,7 +56,7 @@ struct RootTabView: View {
     private func rootView(for tab: AppTab) -> some View {
         switch tab {
         case .home:
-            HomeView()
+            HomeView(selection: $selection)
         case .records:
             RecordsView()
         case .organize:

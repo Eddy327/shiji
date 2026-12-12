@@ -7,6 +7,8 @@ import ShijiCore
 /// 三块固定顺序：今日计划 → 即将到期 → 重要摘要，底部「＋ 记一笔」。
 /// 首页不存自己的数据，全部由记录 / 计划 / 摘要实时派生。
 struct HomeView: View {
+    @Binding var selection: AppTab
+
     @Environment(\.modelContext) private var context
 
     @Query(sort: \Plan.createdAt, order: .reverse)
@@ -19,6 +21,8 @@ struct HomeView: View {
     private var summaries: [Summary]
 
     @State private var isQuickAddPresented = false
+    @State private var isPlanCreatePresented = false
+    @State private var savedHintTab: AppTab?
     @State private var editingPlan: Plan?
     @State private var editingSummary: Summary?
     @State private var now = Date()
@@ -43,13 +47,28 @@ struct HomeView: View {
                 quickAddBar
             }
             .sheet(isPresented: $isQuickAddPresented) {
-                RecordEditorView()
+                RecordEditorView(onSaved: { savedHintTab = .records })
+            }
+            .sheet(isPresented: $isPlanCreatePresented) {
+                PlanEditorView(onSaved: { savedHintTab = .deadlines })
             }
             .sheet(item: $editingPlan) { plan in
                 PlanEditorView(plan: plan)
             }
             .sheet(item: $editingSummary) { summary in
                 SummaryEditorView(summary: summary)
+            }
+            .alert(
+                SaveLocationHint.savedMessage(for: savedHintTab ?? .records),
+                isPresented: isSaveHintPresented
+            ) {
+                Button(SaveLocationHint.jumpActionTitle(for: savedHintTab ?? .records)) {
+                    if let tab = savedHintTab { selection = tab }
+                    savedHintTab = nil
+                }
+                Button("知道了", role: .cancel) { savedHintTab = nil }
+            } message: {
+                Text(SaveLocationHint.guidance(for: savedHintTab ?? .records))
             }
             .onAppear { now = Date() }
         }
@@ -143,20 +162,58 @@ struct HomeView: View {
     // MARK: - 底部
 
     private var quickAddBar: some View {
-        Button {
-            isQuickAddPresented = true
-        } label: {
-            Label("记一笔", systemImage: "plus.circle.fill")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(Theme.accent, in: RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous))
-                .foregroundStyle(.white)
+        VStack(spacing: 6) {
+            Text("记一笔 → 存到「记录」　　定计划 → 存到「期限」")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+
+            HStack(spacing: 10) {
+                Button {
+                    isQuickAddPresented = true
+                } label: {
+                    Label("记一笔", systemImage: "square.and.pencil")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(
+                            Theme.accent,
+                            in: RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
+                        )
+                        .foregroundStyle(.white)
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    isPlanCreatePresented = true
+                } label: {
+                    Label("定计划", systemImage: "clock")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(
+                            Color(.secondarySystemGroupedBackground),
+                            in: RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
+                                .stroke(Theme.accent.opacity(0.5), lineWidth: 1)
+                        )
+                        .foregroundStyle(Theme.accent)
+                }
+                .buttonStyle(.plain)
+            }
         }
-        .buttonStyle(.plain)
         .padding(.horizontal, 16)
+        .padding(.top, 6)
         .padding(.bottom, 8)
         .background(.bar)
+    }
+
+    private var isSaveHintPresented: Binding<Bool> {
+        Binding(
+            get: { savedHintTab != nil },
+            set: { presented in if !presented { savedHintTab = nil } }
+        )
     }
 
     // MARK: - 组件
@@ -278,5 +335,5 @@ private enum ImportantItem: Identifiable {
 }
 
 #Preview {
-    HomeView()
+    HomeView(selection: .constant(.home))
 }
