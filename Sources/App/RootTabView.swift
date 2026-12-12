@@ -50,13 +50,23 @@ struct RootTabView: View {
             ForEach(AppTab.displayOrder) { tab in
                 Button {
                     guard selection != tab else { return }
-                    withAnimation(.easeInOut(duration: 0.18)) {
+                    withAnimation(
+                        .spring(
+                            response: MotionTokens.tabSwitchResponse,
+                            dampingFraction: MotionTokens.tabSwitchDamping
+                        )
+                    ) {
                         selection = tab
                     }
                 } label: {
                     VStack(spacing: 3) {
                         Image(systemName: tab.systemImage)
-                            .font(.system(size: 20, weight: selection == tab ? .semibold : .regular))
+                            .font(.system(size: 20, weight: .regular))
+                            .scaleEffect(
+                                selection == tab
+                                    ? MotionTokens.selectedIconScale
+                                    : MotionTokens.unselectedIconScale
+                            )
                         Text(tab.title)
                             .font(.system(size: 10, weight: selection == tab ? .semibold : .regular))
                     }
@@ -65,6 +75,13 @@ struct RootTabView: View {
                     .padding(.bottom, 3)
                     .foregroundStyle(selection == tab ? Theme.accent : Color.secondary)
                     .contentShape(Rectangle())
+                    .animation(
+                        .spring(
+                            response: MotionTokens.tabSwitchResponse,
+                            dampingFraction: MotionTokens.tabSwitchDamping
+                        ),
+                        value: selection
+                    )
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tab.title)

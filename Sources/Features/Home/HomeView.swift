@@ -63,13 +63,13 @@ struct HomeView: View {
                         actionTitle: SaveLocationHint.jumpActionTitle(for: tab)
                     ) {
                         selection = tab
-                        withAnimation(.easeInOut(duration: 0.2)) { savedHintTab = nil }
+                        withAnimation(.easeOut(duration: MotionTokens.bannerDuration)) { savedHintTab = nil }
                     }
                     .padding(.top, 8)
                     .transition(.move(edge: .top).combined(with: .opacity))
                 }
             }
-            .animation(.easeInOut(duration: 0.2), value: savedHintTab)
+            .animation(.easeOut(duration: MotionTokens.bannerDuration), value: savedHintTab)
             .onAppear { now = Date() }
         }
     }
@@ -207,11 +207,11 @@ struct HomeView: View {
     }
 
     private func showSavedHint(_ tab: AppTab) {
-        withAnimation(.easeInOut(duration: 0.2)) { savedHintTab = tab }
+        withAnimation(.easeOut(duration: MotionTokens.bannerDuration)) { savedHintTab = tab }
         Task {
-            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            try? await Task.sleep(nanoseconds: UInt64(MotionTokens.bannerVisibleSeconds * 1_000_000_000))
             if savedHintTab == tab {
-                withAnimation(.easeInOut(duration: 0.2)) { savedHintTab = nil }
+                withAnimation(.easeOut(duration: MotionTokens.bannerDuration)) { savedHintTab = nil }
             }
         }
     }

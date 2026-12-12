@@ -97,7 +97,7 @@ struct RecordsView: View {
                         .transition(.move(edge: .top).combined(with: .opacity))
                     }
                 }
-                .animation(.easeInOut(duration: 0.2), value: bannerText)
+                .animation(.easeOut(duration: MotionTokens.bannerDuration), value: bannerText)
         }
     }
 
@@ -184,11 +184,11 @@ struct RecordsView: View {
     }
 
     private func showBanner(_ text: String) {
-        withAnimation(.easeInOut(duration: 0.2)) { bannerText = text }
+        withAnimation(.easeOut(duration: MotionTokens.bannerDuration)) { bannerText = text }
         Task {
-            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            try? await Task.sleep(nanoseconds: UInt64(MotionTokens.bannerVisibleSeconds * 1_000_000_000))
             if bannerText == text {
-                withAnimation(.easeInOut(duration: 0.2)) { bannerText = nil }
+                withAnimation(.easeOut(duration: MotionTokens.bannerDuration)) { bannerText = nil }
             }
         }
     }
