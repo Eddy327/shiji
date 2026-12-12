@@ -59,6 +59,31 @@ final class TabSwipeResolverTests: XCTestCase {
         XCTAssertNil(target(.home, dx: 100, dy: 100))
     }
 
+    // MARK: - 按方向判定
+
+    func testMovingLeftAdvances() {
+        XCTAssertEqual(TabSwipeResolver.target(from: .home, moving: .left), .records)
+        XCTAssertEqual(TabSwipeResolver.target(from: .deadlines, moving: .left), .settings)
+    }
+
+    func testMovingRightGoesBack() {
+        XCTAssertEqual(TabSwipeResolver.target(from: .settings, moving: .right), .deadlines)
+        XCTAssertEqual(TabSwipeResolver.target(from: .records, moving: .right), .home)
+    }
+
+    func testMovingBeyondEdgesReturnsNil() {
+        XCTAssertNil(TabSwipeResolver.target(from: .settings, moving: .left))
+        XCTAssertNil(TabSwipeResolver.target(from: .home, moving: .right))
+    }
+
+    func testEveryDirectionPairIsConsistent() {
+        let order = AppTab.displayOrder
+        for index in 0..<(order.count - 1) {
+            XCTAssertEqual(TabSwipeResolver.target(from: order[index], moving: .left), order[index + 1])
+            XCTAssertEqual(TabSwipeResolver.target(from: order[index + 1], moving: .right), order[index])
+        }
+    }
+
     // MARK: - 顺序
 
     func testAllAdjacentPairsAreReachable() {

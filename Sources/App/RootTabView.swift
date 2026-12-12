@@ -4,9 +4,10 @@ import ShijiCore
 
 /// 底部导航容器。
 ///
-/// 使用 `.page` 分页样式，而不是 `tabItem`：只有分页容器才能原生支持左右滑动切换，
-/// 挂在 TabView 上的 DragGesture 会被子级滚动视图吞掉，不生效。
-/// 底部栏因此改为自绘，顺序仍由 `AppTab.displayOrder` 驱动（有测试保护）。
+/// 使用系统原生 `TabView`：
+/// - 大标题的左右边距由导航栏自己保证（之前用分页容器时会被清零，标题贴到屏幕边缘）
+/// - 底部标签栏自动获得 iOS 26 的液态玻璃外观与选中高亮
+/// 左右滑动由窗口级轻扫识别器补充（原生 TabView 本身不支持滑动切换）。
 struct RootTabView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -17,17 +18,14 @@ struct RootTabView: View {
         TabView(selection: $selection) {
             ForEach(AppTab.displayOrder) { tab in
                 rootView(for: tab)
+                    .tabItem {
+                        Label(tab.title, systemImage: tab.systemImage)
+                    }
                     .tag(tab)
             }
         }
-        .tabViewStyle(.page(indexDisplayMode: .never))
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            tabBar
-                .padding(.horizontal, 14)
-                .padding(.top, 6)
-                .padding(.bottom, 4)
-        }
         .tint(Theme.accent)
+        .background(swipeInstaller)
         .task {
             DataStore.seedDefaultTagsIfNeeded(context)
             await NotificationCoordinator.rescheduleAll(context: context)
@@ -46,54 +44,19 @@ struct RootTabView: View {
         }
     }
 
-    // MARK: - 自绘底部栏
-
-    private var tabBar: some View {
-        HStack(spacing: 0) {
-            ForEach(AppTab.displayOrder) { tab in
-                Button {
-                    guard selection != tab else { return }
-                    withAnimation(
-                        .spring(
-                            response: MotionTokens.tabSwitchResponse,
-                            dampingFraction: MotionTokens.tabSwitchDamping
-                        )
-                    ) {
-                        selection = tab
-                    }
-                } label: {
-                    VStack(spacing: 3) {
-                        Image(systemName: tab.systemImage)
-                            .font(.system(size: 20, weight: .regular))
-                            .scaleEffect(
-                                selection == tab
-                                    ? MotionTokens.selectedIconScale
-                                    : MotionTokens.unselectedIconScale
-                            )
-                        Text(tab.title)
-                            .font(.system(size: 10, weight: selection == tab ? .semibold : .regular))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 7)
-                    .padding(.bottom, 3)
-                    .foregroundStyle(selection == tab ? Theme.accent : Color.secondary)
-                    .contentShape(Rectangle())
-                    .animation(
-                        .spring(
-                            response: MotionTokens.tabSwitchResponse,
-                            dampingFraction: MotionTokens.tabSwitchDamping
-                        ),
-                        value: selection
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(tab.title)
-                .accessibilityAddTraits(selection == tab ? [.isSelected] : [])
+    private var swipeInstaller: some View {
+        SwipeNavigationInstaller { direction in
+            guard let target = TabSwipeResolver.target(from: selection, moving: direction) else { return }
+            withAnimation(
+                .spring(
+                    response: MotionTokens.tabSwitchResponse,
+                    dampingFraction: MotionTokens.tabSwitchDamping
+                )
+            ) {
+                selection = target
             }
         }
-        .padding(.horizontal, 4)
-        .padding(.vertical, 2)
-        .glassPanel(cornerRadius: 30)
+        .frame(width: 0, height: 0)
     }
 
     @ViewBuilder
