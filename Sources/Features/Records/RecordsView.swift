@@ -51,7 +51,7 @@ struct RecordsView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Menu {
-                            Toggle("显示已归档", isOn: $showsArchived)
+                            Toggle(ArchiveHint.toggleTitle(showingArchived: showsArchived), isOn: $showsArchived)
                         } label: {
                             Image(systemName: "line.3.horizontal.decrease.circle")
                         }
@@ -77,6 +77,12 @@ struct RecordsView: View {
                     case .delete(let entry):
                         Button("删除", role: .destructive) { delete(entry) }
                         Button("取消", role: .cancel) { activeAlert = nil }
+                    case .archived:
+                        Button("查看已归档") {
+                            showsArchived = true
+                            activeAlert = nil
+                        }
+                        Button("知道了", role: .cancel) { activeAlert = nil }
                     default:
                         Button("好", role: .cancel) { activeAlert = nil }
                     }
@@ -98,6 +104,22 @@ struct RecordsView: View {
             )
         } else {
             List {
+                if archivedCount > 0 && !showsArchived {
+                    Button {
+                        showsArchived = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "archivebox")
+                            Text(ArchiveHint.bannerTitle(count: archivedCount))
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                        }
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 ForEach(visibleEntries) { entry in
                     EntryRow(entry: entry, tags: entry.tagIDs.compactMap { tagMap[$0] })
                         .contentShape(Rectangle())
@@ -138,9 +160,18 @@ struct RecordsView: View {
         )
     }
 
+    private var archivedCount: Int {
+        allEntries.filter(\.isArchived).count
+    }
+
     private func toggleArchive(_ entry: Entry) {
         entry.isArchived.toggle()
         try? context.save()
+        if entry.isArchived {
+            activeAlert = .archived(archivedCount)
+        } else {
+            activeAlert = .message(ArchiveHint.unarchivedMessage())
+        }
     }
 
     private func delete(_ entry: Entry) {
@@ -165,11 +196,13 @@ struct RecordsView: View {
 enum ActiveAlert: Identifiable {
     case delete(Entry)
     case message(String)
+    case archived(Int)
 
     var id: String {
         switch self {
         case .delete(let entry): return "delete-\(entry.id.uuidString)"
         case .message(let text): return "message-\(text)"
+        case .archived(let count): return "archived-\(count)"
         }
     }
 
@@ -177,6 +210,7 @@ enum ActiveAlert: Identifiable {
         switch self {
         case .delete: return "删除这条记录？"
         case .message: return "提示"
+        case .archived: return "已归档"
         }
     }
 
@@ -184,6 +218,7 @@ enum ActiveAlert: Identifiable {
         switch self {
         case .delete: return "删除后无法恢复。由它转成的计划会保留。"
         case .message(let text): return text
+        case .archived: return ArchiveHint.archivedMessage()
         }
     }
 }
@@ -222,6 +257,10 @@ struct EntryRow: View {
                     Text(entry.createdAt.formatted(date: .abbreviated, time: .shortened))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
+
+                    if entry.isArchived {
+                        TagChip(name: ArchiveHint.rowBadge(), color: .gray)
+                    }
 
                     ForEach(Array(tags.prefix(3))) { tag in
                         TagChip(name: tag.name, color: Theme.color(fromHex: tag.colorHex))
