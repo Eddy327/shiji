@@ -34,6 +34,7 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.sectionSpacing) {
                     header
+                    quickAddBar
                     todaySection
                     upcomingSection
                     importantSection
@@ -43,9 +44,6 @@ struct HomeView: View {
             }
             .navigationTitle("首页")
             .refreshable { now = Date() }
-            .safeAreaInset(edge: .bottom) {
-                quickAddBar
-            }
             .sheet(isPresented: $isQuickAddPresented) {
                 RecordEditorView(onSaved: { savedHintTab = .records })
             }
@@ -203,10 +201,7 @@ struct HomeView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 6)
-        .padding(.bottom, 8)
-        .background(.bar)
+        .padding(.top, 2)
     }
 
     private var isSaveHintPresented: Binding<Bool> {

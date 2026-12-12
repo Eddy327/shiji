@@ -2,8 +2,11 @@ import SwiftUI
 import SwiftData
 import ShijiCore
 
-/// 底部导航容器。五个模块由 `AppTab.displayOrder` 统一驱动，
-/// 顺序与标题在 ShijiCore 中有测试保护（PRD §2.1）。
+/// 底部导航容器。
+///
+/// 使用 `.page` 分页样式，而不是 `tabItem`：只有分页容器才能原生支持左右滑动切换，
+/// 挂在 TabView 上的 DragGesture 会被子级滚动视图吞掉，不生效。
+/// 底部栏因此改为自绘，顺序仍由 `AppTab.displayOrder` 驱动（有测试保护）。
 struct RootTabView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -14,26 +17,14 @@ struct RootTabView: View {
         TabView(selection: $selection) {
             ForEach(AppTab.displayOrder) { tab in
                 rootView(for: tab)
-                    .tabItem {
-                        Label(tab.title, systemImage: tab.systemImage)
-                    }
                     .tag(tab)
             }
         }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            tabBar
+        }
         .tint(Theme.accent)
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 20)
-                .onEnded { value in
-                    guard let target = TabSwipeResolver.target(
-                        from: selection,
-                        deltaX: value.translation.width,
-                        deltaY: value.translation.height
-                    ) else { return }
-                    withAnimation(.easeInOut(duration: 0.18)) {
-                        selection = target
-                    }
-                }
-        )
         .task {
             DataStore.seedDefaultTagsIfNeeded(context)
             await NotificationCoordinator.rescheduleAll(context: context)
@@ -50,6 +41,37 @@ struct RootTabView: View {
                 break
             }
         }
+    }
+
+    // MARK: - 自绘底部栏
+
+    private var tabBar: some View {
+        HStack(spacing: 0) {
+            ForEach(AppTab.displayOrder) { tab in
+                Button {
+                    guard selection != tab else { return }
+                    withAnimation(.easeInOut(duration: 0.18)) {
+                        selection = tab
+                    }
+                } label: {
+                    VStack(spacing: 3) {
+                        Image(systemName: tab.systemImage)
+                            .font(.system(size: 20, weight: selection == tab ? .semibold : .regular))
+                        Text(tab.title)
+                            .font(.system(size: 10, weight: selection == tab ? .semibold : .regular))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 7)
+                    .padding(.bottom, 3)
+                    .foregroundStyle(selection == tab ? Theme.accent : Color.secondary)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tab.title)
+                .accessibilityAddTraits(selection == tab ? [.isSelected] : [])
+            }
+        }
+        .background(.bar, ignoresSafeAreaEdges: .bottom)
     }
 
     @ViewBuilder
