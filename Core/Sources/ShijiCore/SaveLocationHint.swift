@@ -26,4 +26,9 @@ public enum SaveLocationHint {
     public static func jumpActionTitle(for tab: AppTab) -> String {
         "去「\(tab.title)」"
     }
+
+    /// 浮层提示用的一行文案：既说存在哪，也说在第几个标签。
+    public static func bannerText(for tab: AppTab) -> String {
+        "\(savedMessage(for: tab))（底部第 \(position(of: tab)) 个）"
+    }
 }

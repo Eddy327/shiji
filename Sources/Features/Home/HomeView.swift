@@ -45,10 +45,10 @@ struct HomeView: View {
             .navigationTitle("首页")
             .refreshable { now = Date() }
             .sheet(isPresented: $isQuickAddPresented) {
-                RecordEditorView(onSaved: { savedHintTab = .records })
+                RecordEditorView(onSaved: { showSavedHint(.records) })
             }
             .sheet(isPresented: $isPlanCreatePresented) {
-                PlanEditorView(onSaved: { savedHintTab = .deadlines })
+                PlanEditorView(onSaved: { showSavedHint(.deadlines) })
             }
             .sheet(item: $editingPlan) { plan in
                 PlanEditorView(plan: plan)
@@ -56,18 +56,20 @@ struct HomeView: View {
             .sheet(item: $editingSummary) { summary in
                 SummaryEditorView(summary: summary)
             }
-            .alert(
-                SaveLocationHint.savedMessage(for: savedHintTab ?? .records),
-                isPresented: isSaveHintPresented
-            ) {
-                Button(SaveLocationHint.jumpActionTitle(for: savedHintTab ?? .records)) {
-                    if let tab = savedHintTab { selection = tab }
-                    savedHintTab = nil
+            .overlay(alignment: .top) {
+                if let tab = savedHintTab {
+                    ToastBanner(
+                        text: SaveLocationHint.bannerText(for: tab),
+                        actionTitle: SaveLocationHint.jumpActionTitle(for: tab)
+                    ) {
+                        selection = tab
+                        withAnimation(.easeInOut(duration: 0.2)) { savedHintTab = nil }
+                    }
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
                 }
-                Button("知道了", role: .cancel) { savedHintTab = nil }
-            } message: {
-                Text(SaveLocationHint.guidance(for: savedHintTab ?? .records))
             }
+            .animation(.easeInOut(duration: 0.2), value: savedHintTab)
             .onAppear { now = Date() }
         }
     }
@@ -204,11 +206,14 @@ struct HomeView: View {
         .padding(.top, 2)
     }
 
-    private var isSaveHintPresented: Binding<Bool> {
-        Binding(
-            get: { savedHintTab != nil },
-            set: { presented in if !presented { savedHintTab = nil } }
-        )
+    private func showSavedHint(_ tab: AppTab) {
+        withAnimation(.easeInOut(duration: 0.2)) { savedHintTab = tab }
+        Task {
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            if savedHintTab == tab {
+                withAnimation(.easeInOut(duration: 0.2)) { savedHintTab = nil }
+            }
+        }
     }
 
     // MARK: - 组件

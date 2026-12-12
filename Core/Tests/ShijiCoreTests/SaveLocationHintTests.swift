@@ -30,6 +30,11 @@ final class SaveLocationHintTests: XCTestCase {
         XCTAssertEqual(SaveLocationHint.jumpActionTitle(for: .records), "去「记录」")
     }
 
+    func testBannerTextCombinesLocationAndPosition() {
+        XCTAssertEqual(SaveLocationHint.bannerText(for: .records), "已保存到「记录」（底部第 2 个）")
+        XCTAssertEqual(SaveLocationHint.bannerText(for: .deadlines), "已保存到「期限」（底部第 4 个）")
+    }
+
     func testEveryTabHasGuidance() {
         for tab in AppTab.allCases {
             XCTAssertFalse(SaveLocationHint.guidance(for: tab).isEmpty)
