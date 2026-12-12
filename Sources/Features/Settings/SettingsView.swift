@@ -198,7 +198,7 @@ struct SettingsView: View {
             HStack {
                 Text("版本")
                 Spacer()
-                Text("1.0.0").foregroundStyle(.secondary)
+                Text(appVersion).foregroundStyle(.secondary)
             }
             HStack {
                 Text("构建")
@@ -214,6 +214,10 @@ struct SettingsView: View {
     }
 
     // MARK: - 动作
+
+    private var appVersion: String {
+        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "—"
+    }
 
     private var statusText: String {
         switch status {
