@@ -21,6 +21,19 @@ struct RootTabView: View {
             }
         }
         .tint(Theme.accent)
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 20)
+                .onEnded { value in
+                    guard let target = TabSwipeResolver.target(
+                        from: selection,
+                        deltaX: value.translation.width,
+                        deltaY: value.translation.height
+                    ) else { return }
+                    withAnimation(.easeInOut(duration: 0.18)) {
+                        selection = target
+                    }
+                }
+        )
         .task {
             DataStore.seedDefaultTagsIfNeeded(context)
             await NotificationCoordinator.rescheduleAll(context: context)

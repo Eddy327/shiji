@@ -102,24 +102,6 @@ struct RecordsView: View {
                     EntryRow(entry: entry, tags: entry.tagIDs.compactMap { tagMap[$0] })
                         .contentShape(Rectangle())
                         .onTapGesture { editingEntry = entry }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) {
-                                activeAlert = .delete(entry)
-                            } label: {
-                                Label("删除", systemImage: "trash")
-                            }
-                            Button {
-                                if entry.isArchived {
-                                    entry.isArchived = false
-                                } else {
-                                    entry.isArchived = true
-                                }
-                                try? context.save()
-                            } label: {
-                                Label(entry.isArchived ? "取消归档" : "归档", systemImage: "archivebox")
-                            }
-                            .tint(.gray)
-                        }
                         .contextMenu {
                             Button {
                                 entry.isImportant.toggle()
@@ -131,6 +113,16 @@ struct RecordsView: View {
                                 convert(entry)
                             } label: {
                                 Label("转成计划", systemImage: "clock.badge.checkmark")
+                            }
+                            Button {
+                                toggleArchive(entry)
+                            } label: {
+                                Label(entry.isArchived ? "取消归档" : "归档", systemImage: "archivebox")
+                            }
+                            Button(role: .destructive) {
+                                activeAlert = .delete(entry)
+                            } label: {
+                                Label("删除", systemImage: "trash")
                             }
                         }
                 }
@@ -146,8 +138,8 @@ struct RecordsView: View {
         )
     }
 
-    private func archive(_ entry: Entry) {
-        entry.isArchived = true
+    private func toggleArchive(_ entry: Entry) {
+        entry.isArchived.toggle()
         try? context.save()
     }
 

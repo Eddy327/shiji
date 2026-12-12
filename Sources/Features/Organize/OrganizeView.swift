@@ -113,22 +113,30 @@ struct OrganizeView: View {
             List {
                 Section {
                     ForEach(untaggedEntries) { entry in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(entry.displayTitle)
-                                .font(.body.weight(.medium))
-                                .lineLimit(1)
-                            Text(entry.content)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(2)
-                        }
-                        .swipeActions(edge: .trailing) {
+                        HStack(alignment: .top, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(entry.displayTitle)
+                                    .font(.body.weight(.medium))
+                                    .lineLimit(1)
+                                Text(entry.content)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(2)
+                            }
+
+                            Spacer(minLength: 8)
+
                             Button {
                                 entryForTagging = entry
                             } label: {
-                                Label("打标签", systemImage: "tag")
+                                Image(systemName: "tag")
+                                    .font(.caption)
+                                    .padding(8)
+                                    .background(Theme.accent.opacity(0.12), in: Circle())
+                                    .foregroundStyle(Theme.accent)
                             }
-                            .tint(Theme.accent)
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("打标签")
                         }
                     }
                 } header: {
@@ -163,13 +171,12 @@ struct OrganizeView: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    .contextMenu {
                         Button {
                             tagForEditing = tag
                         } label: {
-                            Label("编辑", systemImage: "pencil")
+                            Label("编辑标签", systemImage: "pencil")
                         }
-                        .tint(Theme.accent)
                     }
                 }
             }
@@ -220,20 +227,19 @@ struct OrganizeView: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                        Button(role: .destructive) {
-                            context.delete(summary)
-                            try? context.save()
-                        } label: {
-                            Label("删除", systemImage: "trash")
-                        }
+                    .contextMenu {
                         Button {
                             summary.isPinned.toggle()
                             try? context.save()
                         } label: {
                             Label(summary.isPinned ? "取消置顶" : "置顶", systemImage: "pin")
                         }
-                        .tint(Theme.accent)
+                        Button(role: .destructive) {
+                            context.delete(summary)
+                            try? context.save()
+                        } label: {
+                            Label("删除摘要", systemImage: "trash")
+                        }
                     }
                 }
             }
