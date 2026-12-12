@@ -27,8 +27,6 @@ struct DeadlinesView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .padding(6)
-                .glassPanel(cornerRadius: 18)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
 
