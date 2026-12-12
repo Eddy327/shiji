@@ -25,6 +25,7 @@ struct SettingsView: View {
 
     @State private var isImporterPresented = false
     @State private var pickedImportURL: URL?
+    @State private var inspectedDocument: BackupDocument?
     @State private var isImportDialogPresented = false
 
     @State private var storageText = "—"
@@ -53,17 +54,33 @@ struct SettingsView: View {
                 allowedContentTypes: [.zip],
                 allowsMultipleSelection: false
             ) { result in
-                if case .success(let urls) = result, let url = urls.first {
+                guard case .success(let urls) = result, let url = urls.first else { return }
+                do {
+                    let document = try BackupService.inspect(url: url)
+                    inspectedDocument = document
                     pickedImportURL = url
                     isImportDialogPresented = true
+                } catch {
+                    alertMessage = (error as? LocalizedError)?.errorDescription ?? "无法读取这份备份"
                 }
             }
-            .confirmationDialog("如何恢复？", isPresented: $isImportDialogPresented, titleVisibility: .visible) {
-                Button("覆盖当前数据", role: .destructive) { performImport(mode: .overwrite) }
-                Button("合并到现有数据") { performImport(mode: .merge) }
-                Button("取消", role: .cancel) { pickedImportURL = nil }
+            .confirmationDialog("恢复备份", isPresented: $isImportDialogPresented, titleVisibility: .visible) {
+                Button("覆盖恢复（会删除现有数据）", role: .destructive) {
+                    performImport(mode: .overwrite)
+                }
+                Button("合并（保留现有数据）") {
+                    performImport(mode: .merge)
+                }
+                Button("取消", role: .cancel) {
+                    pickedImportURL = nil
+                    inspectedDocument = nil
+                }
             } message: {
-                Text("覆盖会先清空当前所有记录、计划与摘要。")
+                if let document = inspectedDocument {
+                    Text(importDialogMessage(for: document))
+                } else {
+                    Text("请确认后再继续。")
+                }
             }
             .alert("提示", isPresented: isAlertPresented) {
                 Button("好", role: .cancel) { alertMessage = nil }
@@ -238,7 +255,7 @@ struct SettingsView: View {
         do {
             let url = try BackupService.export(context: context)
             exportedURL = url
-            alertMessage = "已导出到「文件」App 的 拾记/Exports 目录：\n\(url.lastPathComponent)"
+            alertMessage = BackupDescription.exportLocationHint(fileName: url.lastPathComponent)
             refreshStorage()
         } catch {
             alertMessage = (error as? LocalizedError)?.errorDescription ?? "导出失败"
@@ -250,6 +267,7 @@ struct SettingsView: View {
         do {
             let summary = try BackupService.importZip(at: url, context: context, mode: mode)
             pickedImportURL = nil
+            inspectedDocument = nil
             alertMessage = summary
             refreshStorage()
             Task {
@@ -263,6 +281,20 @@ struct SettingsView: View {
 
     private func reschedule() {
         Task { await NotificationCoordinator.rescheduleAll(context: context) }
+    }
+
+    private var currentEntryCount: Int {
+        (try? context.fetch(FetchDescriptor<Entry>()))?.count ?? 0
+    }
+
+    /// 恢复前的完整说明：这份备份是什么、会替换掉什么。
+    private func importDialogMessage(for document: BackupDocument) -> String {
+        let header = "导出时间：\(BackupDescription.exportTime(document))\n包含：\(BackupDescription.contents(document))"
+        let risk = BackupDescription.overwriteWarning(
+            currentEntries: currentEntryCount,
+            incomingEntries: document.entries.count
+        )
+        return header + "\n\n" + risk
     }
 }
 
@@ -306,12 +338,18 @@ struct SnapshotsView: View {
         .confirmationDialog("用这份快照覆盖当前数据？", isPresented: isRestorePresented, titleVisibility: .visible) {
             Button("覆盖恢复", role: .destructive) { restore() }
             Button("取消", role: .cancel) { pendingRestore = nil }
+        } message: {
+            Text(BackupDescription.snapshotWarning(currentEntries: currentEntryCount))
         }
         .alert("提示", isPresented: isAlertPresented) {
             Button("好", role: .cancel) { alertMessage = nil }
         } message: {
             Text(alertMessage ?? "")
         }
+    }
+
+    private var currentEntryCount: Int {
+        (try? context.fetch(FetchDescriptor<Entry>()))?.count ?? 0
     }
 
     private var isRestorePresented: Binding<Bool> {

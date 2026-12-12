@@ -148,6 +148,20 @@ enum BackupService {
 
     // MARK: - 导入
 
+    /// 只读取并解析备份文件，不写入任何数据。
+    /// 用于在用户确认覆盖之前，先展示「这份备份里有什么」。
+    static func inspect(url: URL) throws -> BackupDocument {
+        let needsScope = url.startAccessingSecurityScopedResource()
+        defer { if needsScope { url.stopAccessingSecurityScopedResource() } }
+
+        let data = try Data(contentsOf: url)
+        let entries = try ZipReader.read(data)
+        guard let dataEntry = entries.first(where: { $0.name == "data.json" }) else {
+            throw BackupError.corrupted
+        }
+        return try BackupCodec.decode(dataEntry.data)
+    }
+
     /// 从 zip 恢复数据，返回给用户看的摘要文字。
     static func importZip(at url: URL, context: ModelContext, mode: ImportMode) throws -> String {
         let needsScope = url.startAccessingSecurityScopedResource()
